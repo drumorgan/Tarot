@@ -21,7 +21,9 @@ serve(async (req) => {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-6",
+        // Override with `supabase secrets set CARTOMANTE_MODEL=...` (or the
+        // dashboard) — e.g. claude-sonnet-5 — without redeploying code.
+        model: Deno.env.get("CARTOMANTE_MODEL") ?? "claude-sonnet-4-6",
         max_tokens: 1200,
         system: systemPrompt,
         messages,

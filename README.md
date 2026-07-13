@@ -37,22 +37,15 @@ cp .env.example .env   # fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
 npm run dev
 ```
 
-## Supabase setup
+## Setup & deployment
 
-1. Run the migration in `supabase/migrations/0001_init.sql` (SQL editor or CLI).
-2. Deploy the Edge Function:
-   ```bash
-   supabase functions deploy cartomante-read
-   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
-   ```
-3. Auth: enable **Email** provider. We use one-time codes (OTP), not magic-link
-   redirects — redirects drop iPad Safari sessions.
+**See [SETUP.md](SETUP.md)** — the complete browser-only walkthrough (Supabase
+project, database, email-OTP auth, Anthropic key, GitHub secrets, InMotion
+subdomain + FTP). No local CLI needed anywhere.
 
-## Deployment
-
-Push to `main` → GitHub Actions builds with Vite and deploys `dist/` via FTP.
-Required repo secrets: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`,
-`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR`.
+Once configured, pushes to `main` trigger two GitHub Actions workflows:
+`deploy.yml` (Vite build → FTP to InMotion) and `supabase.yml` (Edge Function
+deploy). Both can also be run manually from the Actions tab.
 
 ## Notes for the developer
 
